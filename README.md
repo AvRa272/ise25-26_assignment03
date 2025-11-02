@@ -68,3 +68,22 @@ Update title and description:
 ```shell
 curl --header "Content-Type: application/json" --request PUT --data '{"id":4,"name":"New coffee","description":"Great croissants","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"95","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/4 # set correct POS id here and in the body
 ```
+
+
+## Commands used
+### Post-Request
+#### Use the extracted information to create a valid JSON payload and send it via curl using a POST request.
+```shell
+curl --header "Content-Type: application/json" --request POST --data '{"name":"Bäckerei Kohlmann GmbH","description":"Local bakery with daily fresh baked goods.","type":"BAKERY","campus":"INF","street":"Im Neuenheimer Feld","houseNumber":"370","postalCode":69120,"city":"Heidelberg"}' http://localhost:8080/api/pos
+```
+
+### Get_Request
+#### use curl to send a GET request and confirm that the entry was successfully saved.
+get all POS (the newly added POS is the last one).
+```shell
+curl http://localhost:8080/api/pos
+```
+Alternatively use POS by Id.
+```shell
+curl http://localhost:8080/api/pos/5 # 5 is the Id of newly added entry.
+```
